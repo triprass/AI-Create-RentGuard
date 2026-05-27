@@ -1,0 +1,28 @@
+version: '3.9'
+services:
+  rentguard-api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.backend
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+    ports:
+      - "8080:8080"
+    depends_on:
+      - rentguard-db
+
+  rentguard-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: rentguard_finance
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - rentguard_pgdata:/var/lib/postgresql/data
+
+volumes:
+  rentguard_pgdata:
