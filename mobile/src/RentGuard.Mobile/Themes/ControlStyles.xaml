@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    x:Class="RentGuard.Mobile.Themes.ControlStyles">
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         RENTGUARD FINANCE — REUSABLE CONTROL STYLES
+         Premium, Modern, Clean with Light Glassmorphism
+    ═══════════════════════════════════════════════════════════════════════ -->
+
+    <!-- ── Buttons ─────────────────────────────────────────────────────────── -->
+
+    <!-- Primary Button -->
+    <Style x:Key="PrimaryButton" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource PrimaryColor}" />
+        <Setter Property="TextColor" Value="{StaticResource OnPrimary}" />
+        <Setter Property="FontFamily" Value="{StaticResource FontPoppinsSemiBold}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeMD}" />
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusMD}" />
+        <Setter Property="HeightRequest" Value="{StaticResource ButtonHeight}" />
+        <Setter Property="Padding" Value="{StaticResource ButtonPadding}" />
+        <Setter Property="Shadow">
+            <Setter.Value>
+                <Shadow Brush="{StaticResource PrimaryColor}"
+                        Offset="0,4"
+                        Radius="12"
+                        Opacity="0.3" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Secondary Button (Outlined) -->
+    <Style x:Key="SecondaryButton" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="TextColor" Value="{StaticResource PrimaryColor}" />
+        <Setter Property="FontFamily" Value="{StaticResource FontPoppinsSemiBold}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeMD}" />
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusMD}" />
+        <Setter Property="HeightRequest" Value="{StaticResource ButtonHeight}" />
+        <Setter Property="Padding" Value="{StaticResource ButtonPadding}" />
+        <Setter Property="BorderColor" Value="{StaticResource PrimaryColor}" />
+        <Setter Property="BorderWidth" Value="1.5" />
+    </Style>
+
+    <!-- Ghost Button -->
+    <Style x:Key="GhostButton" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="TextColor" Value="{StaticResource TextSecondary}" />
+        <Setter Property="FontFamily" Value="{StaticResource FontPoppinsMedium}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeMD}" />
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusMD}" />
+        <Setter Property="HeightRequest" Value="{StaticResource ButtonHeight}" />
+        <Setter Property="Padding" Value="{StaticResource ButtonPadding}" />
+    </Style>
+
+    <!-- ── Inputs ──────────────────────────────────────────────────────────── -->
+
+    <Style x:Key="PrimaryEntry" TargetType="Entry">
+        <Setter Property="BackgroundColor" Value="{StaticResource InputBackground}" />
+        <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+        <Setter Property="PlaceholderColor" Value="{StaticResource InputPlaceholder}" />
+        <Setter Property="FontFamily" Value="{StaticResource FontInterRegular}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeMD}" />
+        <Setter Property="HeightRequest" Value="{StaticResource InputHeight}" />
+        <Setter Property="Margin" Value="0" />
+    </Style>
+
+    <!-- ── Cards ──────────────────────────────────────────────────────────── -->
+
+    <!-- Standard Card -->
+    <Style x:Key="Card" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource CardBackground}" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="Padding" Value="{StaticResource CardPadding}" />
+        <Setter Property="StrokeShape">
+            <Setter.Value>
+                <RoundRectangle CornerRadius="{StaticResource RadiusLG}" />
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Shadow">
+            <Setter.Value>
+                <Shadow Brush="#000000"
+                        Offset="0,2"
+                        Radius="8"
+                        Opacity="0.06" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Glass Card -->
+    <Style x:Key="GlassCard" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource GlassBackground}" />
+        <Setter Property="Stroke" Value="{StaticResource GlassBorder}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="Padding" Value="{StaticResource CardPadding}" />
+        <Setter Property="StrokeShape">
+            <Setter.Value>
+                <RoundRectangle CornerRadius="{StaticResource RadiusXL}" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Dashboard Summary Card -->
+    <Style x:Key="SummaryCard" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource PrimaryColor}" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="Padding" Value="20,20,20,20" />
+        <Setter Property="StrokeShape">
+            <Setter.Value>
+                <RoundRectangle CornerRadius="{StaticResource RadiusXXL}" />
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Shadow">
+            <Setter.Value>
+                <Shadow Brush="{StaticResource PrimaryColor}"
+                        Offset="0,8"
+                        Radius="20"
+                        Opacity="0.35" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ── Labels ─────────────────────────────────────────────────────────── -->
+
+    <!-- Status Badge -->
+    <Style x:Key="StatusBadge" TargetType="Border">
+        <Setter Property="Padding" Value="8,4,8,4" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape">
+            <Setter.Value>
+                <RoundRectangle CornerRadius="{StaticResource RadiusFull}" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ── Page ───────────────────────────────────────────────────────────── -->
+
+    <Style x:Key="PageBase" TargetType="ContentPage">
+        <Setter Property="BackgroundColor" Value="{StaticResource BackgroundColor}" />
+    </Style>
+
+</ResourceDictionary>

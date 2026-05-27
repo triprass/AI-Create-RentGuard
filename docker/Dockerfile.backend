@@ -1,0 +1,57 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# RentGuard Finance — Backend Dockerfile
+# Multi-stage build for minimal production image
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# ── Stage 1: Build ────────────────────────────────────────────────────────────
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+WORKDIR /src
+
+# Copy solution and project files first (layer caching optimization)
+COPY backend/RentGuard.sln ./backend/
+COPY backend/src/RentGuard.Domain/RentGuard.Domain.csproj ./backend/src/RentGuard.Domain/
+COPY backend/src/RentGuard.Shared/RentGuard.Shared.csproj ./backend/src/RentGuard.Shared/
+COPY backend/src/RentGuard.Application/RentGuard.Application.csproj ./backend/src/RentGuard.Application/
+COPY backend/src/RentGuard.Infrastructure/RentGuard.Infrastructure.csproj ./backend/src/RentGuard.Infrastructure/
+COPY backend/src/RentGuard.Persistence/RentGuard.Persistence.csproj ./backend/src/RentGuard.Persistence/
+COPY backend/src/RentGuard.API/RentGuard.API.csproj ./backend/src/RentGuard.API/
+
+# Restore NuGet packages
+RUN dotnet restore backend/RentGuard.sln
+
+# Copy all source files
+COPY backend/ ./backend/
+
+# Build and publish
+RUN dotnet publish backend/src/RentGuard.API/RentGuard.API.csproj \
+    -c Release \
+    -o /app/publish \
+    --no-restore
+
+# ── Stage 2: Runtime ──────────────────────────────────────────────────────────
+FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS runtime
+WORKDIR /app
+
+# Security: Run as non-root user
+RUN addgroup --system --gid 1001 rentguard && \
+    adduser --system --uid 1001 --ingroup rentguard rentguard
+
+# Create logs directory
+RUN mkdir -p /app/logs && chown -R rentguard:rentguard /app
+
+# Copy published output
+COPY --from=build --chown=rentguard:rentguard /app/publish .
+
+USER rentguard
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
+    CMD curl -f http://localhost:8080/health/live || exit 1
+
+EXPOSE 8080
+EXPOSE 8081
+
+ENV ASPNETCORE_URLS="http://+:8080"
+ENV ASPNETCORE_ENVIRONMENT="Production"
+
+ENTRYPOINT ["dotnet", "RentGuard.API.dll"]

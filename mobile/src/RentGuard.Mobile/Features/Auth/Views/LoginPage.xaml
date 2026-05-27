@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:RentGuard.Mobile.Features.Auth.ViewModels"
+             x:Class="RentGuard.Mobile.Features.Auth.Views.LoginPage"
+             x:DataType="vm:LoginViewModel"
+             Style="{StaticResource PageBase}"
+             Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,*,Auto" Padding="{StaticResource PagePadding}">
+
+            <!-- ── Header ─────────────────────────────────────────────────── -->
+            <VerticalStackLayout Grid.Row="0" Spacing="8" Margin="0,60,0,40">
+
+                <!-- Logo / Brand -->
+                <Border BackgroundColor="{StaticResource Primary50}"
+                        StrokeThickness="0"
+                        HeightRequest="80" WidthRequest="80"
+                        HorizontalOptions="Center">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="{StaticResource RadiusXL}" />
+                    </Border.StrokeShape>
+                    <Label Text="RG"
+                           FontFamily="{StaticResource FontPoppinsBold}"
+                           FontSize="28"
+                           TextColor="{StaticResource PrimaryColor}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                </Border>
+
+                <Label Text="RentGuard Finance"
+                       Style="{StaticResource HeadingH2}"
+                       HorizontalOptions="Center"
+                       Margin="0,12,0,0" />
+
+                <Label Text="Kelola Keuangan Rental dengan Mudah"
+                       Style="{StaticResource BodyMedium}"
+                       HorizontalOptions="Center" />
+
+            </VerticalStackLayout>
+
+            <!-- ── Form ───────────────────────────────────────────────────── -->
+            <VerticalStackLayout Grid.Row="1" Spacing="16">
+
+                <!-- Email -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Email" Style="{StaticResource LabelLarge}" />
+                    <Border BackgroundColor="{StaticResource InputBackground}"
+                            StrokeThickness="1.5"
+                            Stroke="{StaticResource InputBorder}"
+                            Padding="{StaticResource InputPadding}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="{StaticResource RadiusMD}" />
+                        </Border.StrokeShape>
+                        <Entry Placeholder="nama@email.com"
+                               Text="{Binding Email}"
+                               Keyboard="Email"
+                               Style="{StaticResource PrimaryEntry}"
+                               HeightRequest="24"
+                               BackgroundColor="Transparent" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Password -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Password" Style="{StaticResource LabelLarge}" />
+                    <Border BackgroundColor="{StaticResource InputBackground}"
+                            StrokeThickness="1.5"
+                            Stroke="{StaticResource InputBorder}"
+                            Padding="{StaticResource InputPadding}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="{StaticResource RadiusMD}" />
+                        </Border.StrokeShape>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Entry Grid.Column="0"
+                                   Placeholder="Masukkan password"
+                                   Text="{Binding Password}"
+                                   IsPassword="{Binding IsPasswordVisible, Converter={StaticResource InvertBoolConverter}}"
+                                   Style="{StaticResource PrimaryEntry}"
+                                   HeightRequest="24"
+                                   BackgroundColor="Transparent" />
+                            <ImageButton Grid.Column="1"
+                                         Command="{Binding TogglePasswordVisibilityCommand}"
+                                         BackgroundColor="Transparent"
+                                         WidthRequest="24" HeightRequest="24" />
+                        </Grid>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Forgot Password -->
+                <Button Text="Lupa Password?"
+                        Style="{StaticResource GhostButton}"
+                        Command="{Binding ForgotPasswordCommand}"
+                        HorizontalOptions="End"
+                        HeightRequest="36"
+                        Padding="0" />
+
+                <!-- Error Message -->
+                <Border BackgroundColor="{StaticResource ErrorLight}"
+                        StrokeThickness="0"
+                        Padding="12,10"
+                        IsVisible="{Binding HasError}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="{StaticResource RadiusSM}" />
+                    </Border.StrokeShape>
+                    <Label Text="{Binding ErrorMessage}"
+                           TextColor="{StaticResource ErrorColor}"
+                           Style="{StaticResource BodyMedium}" />
+                </Border>
+
+                <!-- Login Button -->
+                <Button Text="Masuk"
+                        Style="{StaticResource PrimaryButton}"
+                        Command="{Binding LoginCommand}"
+                        Margin="0,8,0,0" />
+
+                <!-- Loading Indicator -->
+                <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                   IsVisible="{Binding IsBusy}"
+                                   Color="{StaticResource PrimaryColor}"
+                                   HorizontalOptions="Center" />
+
+            </VerticalStackLayout>
+
+            <!-- ── Footer ─────────────────────────────────────────────────── -->
+            <Label Grid.Row="2"
+                   Text="© 2025 RentGuard Finance. All rights reserved."
+                   Style="{StaticResource Caption}"
+                   HorizontalOptions="Center"
+                   Margin="0,24,0,16" />
+
+        </Grid>
+    </ScrollView>
+
+</ContentPage>

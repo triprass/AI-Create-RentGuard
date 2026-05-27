@@ -1,0 +1,31 @@
+version: '3.9'
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# RentGuard Finance — Development Override
+# Usage: docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+# ═══════════════════════════════════════════════════════════════════════════════
+
+services:
+
+  postgres:
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: rentguard_dev
+      POSTGRES_USER: rentguard_user
+      POSTGRES_PASSWORD: dev_password_123
+
+  api:
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: >
+        Host=postgres;Port=5432;
+        Database=rentguard_dev;
+        Username=rentguard_user;
+        Password=dev_password_123
+      JwtSettings__SecretKey: dev-secret-key-minimum-32-characters-long!
+    ports:
+      - "5000:8080"
+      - "5001:8081"
+    volumes:
+      - ../backend/src:/src:ro  # Hot reload source mount

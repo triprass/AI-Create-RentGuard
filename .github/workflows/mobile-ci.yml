@@ -1,0 +1,75 @@
+name: Mobile CI
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - 'mobile/**'
+      - '.github/workflows/mobile-ci.yml'
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - 'mobile/**'
+
+env:
+  DOTNET_VERSION: '9.0.x'
+
+jobs:
+  build-android:
+    name: Build Android
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Install MAUI workload
+        run: dotnet workload install maui-android
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-nuget-mobile-${{ hashFiles('**/packages.lock.json') }}
+
+      - name: Restore dependencies
+        run: dotnet restore mobile/src/RentGuard.Mobile/RentGuard.Mobile.csproj
+
+      - name: Build Android (Debug)
+        run: |
+          dotnet build mobile/src/RentGuard.Mobile/RentGuard.Mobile.csproj \
+            -f net9.0-android \
+            -c Debug \
+            --no-restore
+
+  build-ios:
+    name: Build iOS
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Install MAUI workload
+        run: dotnet workload install maui-ios
+
+      - name: Restore dependencies
+        run: dotnet restore mobile/src/RentGuard.Mobile/RentGuard.Mobile.csproj
+
+      - name: Build iOS (Debug, no codesign)
+        run: |
+          dotnet build mobile/src/RentGuard.Mobile/RentGuard.Mobile.csproj \
+            -f net9.0-ios \
+            -c Debug \
+            --no-restore \
+            /p:RuntimeIdentifier=iossimulator-x64

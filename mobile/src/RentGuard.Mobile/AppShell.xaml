@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:auth="clr-namespace:RentGuard.Mobile.Features.Auth.Views"
+       xmlns:dashboard="clr-namespace:RentGuard.Mobile.Features.Dashboard.Views"
+       x:Class="RentGuard.Mobile.AppShell"
+       Shell.NavBarIsVisible="False">
+
+    <!-- Auth Routes (no tab bar) -->
+    <ShellContent
+        Route="login"
+        ContentTemplate="{DataTemplate auth:LoginPage}"
+        Shell.NavBarIsVisible="False" />
+
+    <!-- Main App Tab Bar -->
+    <TabBar Route="main">
+        <Tab Title="Dashboard" Icon="ic_dashboard.png">
+            <ShellContent
+                Route="dashboard"
+                ContentTemplate="{DataTemplate dashboard:DashboardPage}" />
+        </Tab>
+    </TabBar>
+
+</Shell>

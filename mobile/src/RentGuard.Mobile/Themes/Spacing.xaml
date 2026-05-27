@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    x:Class="RentGuard.Mobile.Themes.Spacing">
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         RENTGUARD FINANCE — SPACING & RADIUS SYSTEM
+         8pt grid system for consistent layout
+    ═══════════════════════════════════════════════════════════════════════ -->
+
+    <!-- Spacing Scale (8pt grid) -->
+    <x:Double x:Key="Space1">4</x:Double>
+    <x:Double x:Key="Space2">8</x:Double>
+    <x:Double x:Key="Space3">12</x:Double>
+    <x:Double x:Key="Space4">16</x:Double>
+    <x:Double x:Key="Space5">20</x:Double>
+    <x:Double x:Key="Space6">24</x:Double>
+    <x:Double x:Key="Space8">32</x:Double>
+    <x:Double x:Key="Space10">40</x:Double>
+    <x:Double x:Key="Space12">48</x:Double>
+    <x:Double x:Key="Space16">64</x:Double>
+
+    <!-- Page Padding -->
+    <Thickness x:Key="PagePadding">20,16,20,16</Thickness>
+    <Thickness x:Key="PagePaddingTop">20,24,20,16</Thickness>
+    <Thickness x:Key="CardPadding">16,16,16,16</Thickness>
+    <Thickness x:Key="InputPadding">16,14,16,14</Thickness>
+    <Thickness x:Key="ButtonPadding">24,14,24,14</Thickness>
+
+    <!-- Corner Radius -->
+    <x:Double x:Key="RadiusSM">8</x:Double>
+    <x:Double x:Key="RadiusMD">12</x:Double>
+    <x:Double x:Key="RadiusLG">16</x:Double>
+    <x:Double x:Key="RadiusXL">20</x:Double>
+    <x:Double x:Key="RadiusXXL">24</x:Double>
+    <x:Double x:Key="RadiusFull">100</x:Double>
+
+    <!-- Component Heights -->
+    <x:Double x:Key="ButtonHeight">52</x:Double>
+    <x:Double x:Key="InputHeight">52</x:Double>
+    <x:Double x:Key="CardMinHeight">80</x:Double>
+    <x:Double x:Key="AppBarHeight">56</x:Double>
+    <x:Double x:Key="TabBarHeight">64</x:Double>
+    <x:Double x:Key="AvatarSizeSM">32</x:Double>
+    <x:Double x:Key="AvatarSizeMD">48</x:Double>
+    <x:Double x:Key="AvatarSizeLG">64</x:Double>
+
+    <!-- Icon Sizes -->
+    <x:Double x:Key="IconSizeSM">16</x:Double>
+    <x:Double x:Key="IconSizeMD">24</x:Double>
+    <x:Double x:Key="IconSizeLG">32</x:Double>
+    <x:Double x:Key="IconSizeXL">48</x:Double>
+
+</ResourceDictionary>

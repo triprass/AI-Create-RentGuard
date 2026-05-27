@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    x:Class="RentGuard.Mobile.Themes.ColorTheme">
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         RENTGUARD FINANCE — COLOR SYSTEM
+         Primary: Leaf Green | Background: Warm White | Accent: Light Brown
+    ═══════════════════════════════════════════════════════════════════════ -->
+
+    <!-- Primary — Leaf Green -->
+    <Color x:Key="Primary50">#E8F5E9</Color>
+    <Color x:Key="Primary100">#C8E6C9</Color>
+    <Color x:Key="Primary200">#A5D6A7</Color>
+    <Color x:Key="Primary300">#81C784</Color>
+    <Color x:Key="Primary400">#66BB6A</Color>
+    <Color x:Key="Primary500">#4CAF50</Color>
+    <Color x:Key="Primary600">#43A047</Color>
+    <Color x:Key="Primary700">#388E3C</Color>
+    <Color x:Key="Primary800">#2E7D32</Color>
+    <Color x:Key="Primary900">#1B5E20</Color>
+
+    <!-- Semantic Primary -->
+    <Color x:Key="PrimaryColor">#2E7D32</Color>
+    <Color x:Key="PrimaryLight">#4CAF50</Color>
+    <Color x:Key="PrimaryDark">#1B5E20</Color>
+    <Color x:Key="OnPrimary">#FFFFFF</Color>
+
+    <!-- Accent — Light Brown / Warm Amber -->
+    <Color x:Key="Accent50">#FFF8E1</Color>
+    <Color x:Key="Accent100">#FFECB3</Color>
+    <Color x:Key="Accent200">#FFE082</Color>
+    <Color x:Key="Accent300">#FFD54F</Color>
+    <Color x:Key="Accent400">#FFCA28</Color>
+    <Color x:Key="Accent500">#FFC107</Color>
+    <Color x:Key="AccentColor">#8D6E63</Color>
+    <Color x:Key="AccentLight">#BCAAA4</Color>
+    <Color x:Key="AccentDark">#5D4037</Color>
+    <Color x:Key="OnAccent">#FFFFFF</Color>
+
+    <!-- Background — Warm White -->
+    <Color x:Key="BackgroundColor">#FAFAF8</Color>
+    <Color x:Key="SurfaceColor">#FFFFFF</Color>
+    <Color x:Key="SurfaceVariant">#F5F5F0</Color>
+    <Color x:Key="CardBackground">#FFFFFF</Color>
+
+    <!-- Text Colors -->
+    <Color x:Key="TextPrimary">#1A1A1A</Color>
+    <Color x:Key="TextSecondary">#5C5C5C</Color>
+    <Color x:Key="TextTertiary">#9E9E9E</Color>
+    <Color x:Key="TextOnPrimary">#FFFFFF</Color>
+    <Color x:Key="TextDisabled">#BDBDBD</Color>
+
+    <!-- Semantic Colors -->
+    <Color x:Key="SuccessColor">#2E7D32</Color>
+    <Color x:Key="SuccessLight">#E8F5E9</Color>
+    <Color x:Key="WarningColor">#F57F17</Color>
+    <Color x:Key="WarningLight">#FFF8E1</Color>
+    <Color x:Key="ErrorColor">#C62828</Color>
+    <Color x:Key="ErrorLight">#FFEBEE</Color>
+    <Color x:Key="InfoColor">#1565C0</Color>
+    <Color x:Key="InfoLight">#E3F2FD</Color>
+
+    <!-- Border & Divider -->
+    <Color x:Key="BorderColor">#E0E0E0</Color>
+    <Color x:Key="DividerColor">#F0F0F0</Color>
+    <Color x:Key="ShadowColor">#1A000000</Color>
+
+    <!-- Glassmorphism -->
+    <Color x:Key="GlassBackground">#CCF5F5F0</Color>
+    <Color x:Key="GlassBorder">#33FFFFFF</Color>
+
+    <!-- Input Fields -->
+    <Color x:Key="InputBackground">#F5F5F0</Color>
+    <Color x:Key="InputBorder">#E0E0E0</Color>
+    <Color x:Key="InputFocusBorder">#2E7D32</Color>
+    <Color x:Key="InputPlaceholder">#9E9E9E</Color>
+
+    <!-- Navigation -->
+    <Color x:Key="NavBarBackground">#FFFFFF</Color>
+    <Color x:Key="TabBarBackground">#FFFFFF</Color>
+    <Color x:Key="TabBarSelected">#2E7D32</Color>
+    <Color x:Key="TabBarUnselected">#9E9E9E</Color>
+
+</ResourceDictionary>

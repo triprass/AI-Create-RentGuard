@@ -1,0 +1,142 @@
+## ═══════════════════════════════════════════════════════════════════════════
+## RentGuard Finance — .gitignore
+## ═══════════════════════════════════════════════════════════════════════════
+
+# ── .NET / C# ────────────────────────────────────────────────────────────────
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+*.log
+*.tlog
+*.ilk
+*.meta
+*.pdb
+*.pgc
+*.pgd
+*.rsp
+*.sbr
+*.tlb
+*.tli
+*.tlh
+*.tmp
+*.tmp_proj
+*.vspscc
+*.vssscc
+.builds
+*.pidb
+*.svclog
+*.scc
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+.vs/
+publish/
+PublishProfiles/
+*.pubxml
+*.pubxml.user
+project.lock.json
+project.fragment.lock.json
+artifacts/
+**/Properties/launchSettings.json
+
+# ── ASP.NET Core ─────────────────────────────────────────────────────────────
+**/wwwroot/lib/
+**/bundleconfig.json
+
+# ── EF Core Migrations (keep migrations, ignore snapshots if needed) ──────────
+# Uncomment if you want to ignore auto-generated migration files:
+# **/Migrations/
+
+# ── .NET MAUI ────────────────────────────────────────────────────────────────
+**/platforms/android/assets/
+**/platforms/android/resources/
+*.apk
+*.aab
+*.ipa
+*.app
+*.dSYM/
+
+# ── User Secrets ─────────────────────────────────────────────────────────────
+**/secrets.json
+**/appsettings.*.json
+!**/appsettings.json
+!**/appsettings.Development.json
+!**/appsettings.Production.json
+
+# ── Docker ───────────────────────────────────────────────────────────────────
+docker/.env
+docker/.env.*
+!docker/.env.example
+
+# ── Environment Files ────────────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# ── IDE ──────────────────────────────────────────────────────────────────────
+.idea/
+.vscode/settings.json
+.vscode/launch.json
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Node (docs tooling) ──────────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ── Test Results ─────────────────────────────────────────────────────────────
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+*.trx
+
+# ── NuGet ────────────────────────────────────────────────────────────────────
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+!packages/repositories.config
+
+# ── Build Output ─────────────────────────────────────────────────────────────
+dist/
+out/
+output/
+release/
+Release/
+Debug/
+
+# ── Certificates & Keys ──────────────────────────────────────────────────────
+*.pfx
+*.p12
+*.key
+*.pem
+*.cer
+*.crt
+keystore/
+*.keystore
+*.jks
+
+# ── Database ─────────────────────────────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+logs/
+*.log
+log/

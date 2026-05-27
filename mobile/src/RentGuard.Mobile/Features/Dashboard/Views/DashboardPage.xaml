@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:RentGuard.Mobile.Features.Dashboard.ViewModels"
+             x:Class="RentGuard.Mobile.Features.Dashboard.Views.DashboardPage"
+             x:DataType="vm:DashboardViewModel"
+             Style="{StaticResource PageBase}"
+             Title="Dashboard">
+
+    <RefreshView Command="{Binding RefreshCommand}"
+                 IsRefreshing="{Binding IsBusy}"
+                 RefreshColor="{StaticResource PrimaryColor}">
+
+        <ScrollView>
+            <VerticalStackLayout Spacing="0">
+
+                <!-- ── Header Card (Green Gradient) ──────────────────────── -->
+                <Border Style="{StaticResource SummaryCard}"
+                        Margin="16,16,16,0">
+                    <Grid RowDefinitions="Auto,Auto,Auto,Auto">
+
+                        <!-- Greeting -->
+                        <HorizontalStackLayout Grid.Row="0" Spacing="8">
+                            <Label Text="{Binding Greeting, StringFormat='{0},'}"
+                                   FontFamily="{StaticResource FontPoppinsRegular}"
+                                   FontSize="{StaticResource FontSizeMD}"
+                                   TextColor="#CCFFFFFF" />
+                            <Label Text="{Binding UserName}"
+                                   FontFamily="{StaticResource FontPoppinsSemiBold}"
+                                   FontSize="{StaticResource FontSizeMD}"
+                                   TextColor="{StaticResource OnPrimary}" />
+                        </HorizontalStackLayout>
+
+                        <!-- Period Label -->
+                        <Label Grid.Row="1"
+                               Text="Ringkasan Bulan Ini"
+                               FontFamily="{StaticResource FontPoppinsRegular}"
+                               FontSize="{StaticResource FontSizeSM}"
+                               TextColor="#AAFFFFFF"
+                               Margin="0,4,0,16" />
+
+                        <!-- Net Profit -->
+                        <Label Grid.Row="2"
+                               Text="{Binding NetProfit, StringFormat='Rp {0:N0}'}"
+                               FontFamily="{StaticResource FontPoppinsBold}"
+                               FontSize="{StaticResource FontSize4XL}"
+                               TextColor="{StaticResource OnPrimary}" />
+
+                        <Label Grid.Row="3"
+                               Text="Keuntungan Bersih"
+                               FontFamily="{StaticResource FontInterRegular}"
+                               FontSize="{StaticResource FontSizeSM}"
+                               TextColor="#AAFFFFFF"
+                               Margin="0,4,0,0" />
+
+                    </Grid>
+                </Border>
+
+                <!-- ── Stats Row ──────────────────────────────────────────── -->
+                <Grid ColumnDefinitions="*,*" Margin="16,12,16,0" ColumnSpacing="12">
+
+                    <!-- Revenue Card -->
+                    <Border Grid.Column="0" Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Pendapatan"
+                                   Style="{StaticResource BodySmall}" />
+                            <Label Text="{Binding TotalRevenue, StringFormat='Rp {0:N0}'}"
+                                   FontFamily="{StaticResource FontPoppinsSemiBold}"
+                                   FontSize="{StaticResource FontSizeLG}"
+                                   TextColor="{StaticResource SuccessColor}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Expenses Card -->
+                    <Border Grid.Column="1" Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Pengeluaran"
+                                   Style="{StaticResource BodySmall}" />
+                            <Label Text="{Binding TotalExpenses, StringFormat='Rp {0:N0}'}"
+                                   FontFamily="{StaticResource FontPoppinsSemiBold}"
+                                   FontSize="{StaticResource FontSizeLG}"
+                                   TextColor="{StaticResource ErrorColor}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                </Grid>
+
+                <!-- ── Quick Stats ────────────────────────────────────────── -->
+                <Grid ColumnDefinitions="*,*" Margin="16,12,16,0" ColumnSpacing="12">
+
+                    <Border Grid.Column="0" Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Rental Aktif"
+                                   Style="{StaticResource BodySmall}" />
+                            <Label Text="{Binding ActiveRentals}"
+                                   FontFamily="{StaticResource FontPoppinsBold}"
+                                   FontSize="{StaticResource FontSize3XL}"
+                                   TextColor="{StaticResource PrimaryColor}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Column="1" Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Tagihan Pending"
+                                   Style="{StaticResource BodySmall}" />
+                            <Label Text="{Binding PendingPayments}"
+                                   FontFamily="{StaticResource FontPoppinsBold}"
+                                   FontSize="{StaticResource FontSize3XL}"
+                                   TextColor="{StaticResource WarningColor}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                </Grid>
+
+                <!-- ── Loading Indicator ─────────────────────────────────── -->
+                <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                   IsVisible="{Binding IsBusy}"
+                                   Color="{StaticResource PrimaryColor}"
+                                   HorizontalOptions="Center"
+                                   Margin="0,24,0,0" />
+
+                <!-- ── Bottom Spacer ──────────────────────────────────────── -->
+                <BoxView HeightRequest="32" Color="Transparent" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </RefreshView>
+
+</ContentPage>
